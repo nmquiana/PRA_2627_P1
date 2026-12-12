@@ -73,21 +73,21 @@ class ListArray : public List<T> {
             return removed;
         }
 
-        // * Consultas básicas
-        T get(int pos) const override {
-            if (pos < 0 || pos >= n) throw std::out_of_range("Posición inválida!");
+        // * Consultas basicas sin const debe coincidir con List.h
+        T get(int pos) override {
+            if (pos < 0 || pos >= n) throw std::out_of_range("Posicion invalida!");
             return arr[pos];
         }
 
-        int search(T e) const override {
+        int search(T e)  override {
             for (int i = 0; i < n; i++) {
                 if (arr[i] == e) return i;
             }
             return -1;
         }
 
-        bool empty() const override { return n == 0; }
-        int size() const override { return n; }
+        bool empty()  override { return n == 0; }
+        int size()  override { return n; }
         void append(T e) override { insert(n, e); }
         void prepend(T e) override { insert(0, e); }
 };
