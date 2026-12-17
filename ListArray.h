@@ -11,7 +11,7 @@ class ListArray : public List<T> {
         T* arr;                         // * Puntero al array dinámico
         int max;                        // * Capacidad máxima actual
         int n;                          // * Número de elementos reales
-        static const int MINSIZE = 2;   // * Tamaño mínimo permitido
+        static const int MINSIZE = 2;   // * Tamaño minimo permitido
 
         // * Redimensiona el array copiando los datos y liberando memoria vieja
         void resize(int new_size) {
@@ -26,7 +26,7 @@ class ListArray : public List<T> {
 
     public:
         // * Constructor y destructor
-        ListArray() : max(MINSIZE), arr(new T[MINSIZE]), n(0) {}
+        ListArray() :  arr(new T[MINSIZE]),max(MINSIZE), n(0) {}
         ~ListArray() { delete[] arr; }
 
         // * Acceso e impresión
