@@ -45,6 +45,14 @@ bin/testSquare: testSquare.cpp Square.o Rectangle.o Shape.o Point2D.o
 	mkdir -p bin
 	g++ -o bin/testSquare testSquare.o Square.o Rectangle.o Shape.o Point2D.o
 
+bin/Drawing.o: Drawing.cpp Drawing.h List.h ListArray.h Shape.h Circle.h Square.h
+	g++ -c Drawing.cpp
+
+bin/testDrawing: testDrawing.cpp Drawing.o Square.o Rectangle.o Circle.o Shape.o Point2D.o
+	g++ -c testDrawing.cpp
+	mkdir -p bin
+	g++ -o bin/testDrawing testDrawing.o Drawing.o Square.o Rectangle.o Circle.o Shape.o Point2D.o
+
 
 clean:
 	rm -r *.o *.gch *.pch bin
